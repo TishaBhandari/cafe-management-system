@@ -1,0 +1,112 @@
+a, a:hover, a:focus, a:active, a:visited {
+	color: #000000;
+}
+.inner-container {
+	max-width: 890px;
+	width: 100%;
+	margin: 0 auto;
+}
+.page-main, .page-bottom {
+	max-width: 100%!important;
+	padding: 0px!important;
+}
+.page-bottom {
+	width: 100%!important;
+}
+.ethos_product ul li.horizontal_promoBanner:hover::after {
+	display: none;
+}
+.page-layout-2columns-left .sidebar-main {
+	max-width: 20.83333333%;
+}
+.page-layout-2columns-left .column.main {
+	max-width: 79.16666667%;
+}
+
+/* home page slider content ellipsis*/
+.search-autocomplete {
+	width: 100%;
+	top: 60px;
+}
+/*product page full speficitation*/
+.page-main .product_specificationWrap .sticky-top {
+	top: 75px;
+	z-index: 1039;
+}
+a[data-target="#speakExpert"] {
+	cursor: pointer;
+}
+.about_Product_info .modal-header {
+	background: #f4f4f4;
+	padding-top: 15px;
+	padding-bottom: 15px;
+}
+.cms-about-ethos .ethos_breadcrumbs, .cms-corporate-gifts .ethos_breadcrumbs, .cms-careers .ethos_breadcrumbs, .locatestore-index-index .ethos_breadcrumbs, .cms-rolex-watch-boutique-new-delhi .ethos_breadcrumbs, .cms-jaeger-lecoultre-watch-boutique .ethos_breadcrumbs, .cms-panerai-watch-boutique .ethos_breadcrumbs, .cms-sell-pre-owned-watches-html .ethos_breadcrumbs, .cms-why-buy-from-ethos .ethos_breadcrumbs , .customer-account-login .ethos_breadcrumbs, .customer-account-create .ethos_breadcrumbs, .customer-account-forgotpassword .ethos_breadcrumbs, .cms-track-order .ethos_breadcrumbs{
+    position: relative;
+}
+.cms-about-ethos .ethos_breadcrumbs .breadcrumb, .cms-corporate-gifts .ethos_breadcrumbs .breadcrumb, .cms-careers .ethos_breadcrumbs .breadcrumb, .locatestore-index-index .ethos_breadcrumbs .breadcrumb, .cms-rolex-watch-boutique-new-delhi .ethos_breadcrumbs .breadcrumb, .cms-jaeger-lecoultre-watch-boutique .ethos_breadcrumbs .breadcrumb, .cms-panerai-watch-boutique .ethos_breadcrumbs .breadcrumb, .cms-sell-pre-owned-watches-html .ethos_breadcrumbs .breadcrumb, .cms-why-buy-from-ethos .ethos_breadcrumbs .breadcrumb, .customer-account-login .ethos_breadcrumbs .breadcrumb, .customer-account-create .ethos_breadcrumbs .breadcrumb, .customer-account-forgotpassword .ethos_breadcrumbs .breadcrumb, .cms-track-order .ethos_breadcrumbs .breadcrumb{
+    position: absolute;
+    background: transparent;
+    z-index: 1;
+}
+
+@media screen and (max-width:1100px) {
+	.category-pre-owned-watches .ethos_product ul li.be_first:nth-child(3) {
+		margin-left: 4%!important;
+	}
+	.category-pre-owned-watches .ethos_product ul li.be_first:nth-child(6) {
+		margin: 20px 0px 1% 5%!important;
+	}
+}
+@media screen and (max-width:992px) {
+	.header_top ul li {
+		margin-right: 35px;
+	}
+	/*request popup portrait ipad design*/
+	#offerForm_withImage .request_formImg {
+		display: none;
+	}
+	#offerForm_withImage .request_form {
+		width: 100%;
+	}
+}
+
+
+@media all and (-ms-high-contrast:none)/* IE10 IE11 */
+{
+	.cms-page-view > .page-wrapper, .cms-home > .page-wrapper, .catalog-product-view > .page-wrapper, .page-products > .page-wrapper{display:block;}
+	nav#mainNavMenu .dropdown-menu { top:auto!important } 
+	.twoColumn_row{width:100%!important;}
+	.whatsNew_content{top:50%;transform:translateY(-50%);}
+	.cards-wrapper .card{width:23%!important;}
+	.pre-dd > .container > .row > .d-flex{width:100%;}
+
+	.be_first .newsletter-section{width:100%;}
+	.newsletter-section .secret_box input{padding:0px 10px!important;}
+	.request_form .form-control{line-height:normal!important}
+	
+	
+	.specification_columnWidth .col-xl-3, .calibre_sepcColumn{display:inline-block;}
+	div#speakExpert .modal-dialog{height:100vh;}
+	#newsletter{padding-top:16px!important;padding-bottom:16px!important;}
+	
+	.whats-new-watches > img{width:100%;}
+	.buyWatch-grid:after{content:"";display:block;width:100%;clear:both;}
+	.buyWatch-grid .buy-gridItem{float:left;width:22%;margin-right:4%;margin-bottom:50px;}
+	.buyWatch-grid .buy-gridItem:nth-of-type(2n+1){margin-right:0px;}
+	.buyWatch-grid .buy-gridItem:nth-of-type(1){margin-right:4%;width:48%;margin-bottom:0px;}
+	.buyWatch-grid .buy-gridItem:nth-of-type(n+4){margin-bottom:0px;}
+	
+	.card-overlay img{transform-origin:left top;}
+	.card-overlay .card-cnt p{max-height:75px!important;}
+	
+}
+
+@supports (-ms-ime-align:auto) {
+	
+    .card-overlay img{transform-origin:left top;}
+	a.viewAll:after{background-size:10px 7px!important;top:3px !important;}
+	.breadcrumb-item + .breadcrumb-item::before{background-size:10px 7px!important;}
+	.product_grid.ethos_product ul li .hover_wishlist .icon_wishlist{height:15px!important;background-size:contain;background-repeat:no-repeat !important;}
+	
+}

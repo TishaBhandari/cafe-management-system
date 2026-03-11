@@ -1,0 +1,38 @@
+		
+/**{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	scroll-behavior: smooth;
+}*/
+		.nav
+		{
+			font-family: mrs-eaves-xl-serif-narrow, serif;
+			/* font-size: 60px; */
+			display: flex;
+			align-items: center;
+			justify-content: space-around;
+			font-family: cursive;
+
+		}
+		.logo{
+			font-size: 30px;
+/*			padding-top: 10px;*/
+		}
+		.nav-link{
+			cursor: pointer;
+			padding-bottom: 10px;
+			font-size: 20px;
+			color: black;
+		}
+		.nav-link:hover
+		{
+
+			color: #A02334;
+			
+		}
+		.nave
+        {
+            text-decoration: underline;
+
+        }

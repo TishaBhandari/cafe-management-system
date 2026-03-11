@@ -1,0 +1,109 @@
+define([
+	"jquery",
+	"js/bootstrap.bundle.min",
+	"js/baron",
+	"js/dragscroll",
+	"fancybox"
+], 
+function ($) { 
+	var mainInitFun = function(config)
+	{
+		
+		/*  menu with mouse hover */
+		$(document).ready(function () {
+			$('nav .dropdown').hover(function() {
+				$(this).find('.dropdown-menu').stop(true, true).delay(200).fadeIn(200);
+				$(this).addClass('show');
+				}, function() {
+				$(this).find('.dropdown-menu').stop(true, true).delay(200).fadeOut(200);
+				$(this).removeClass('show');
+			});
+			
+			/* TWG submenu mouse hover */
+			$('.menu_dropdown').on('mouseenter', function(){
+				$('.twg_subMenu .tab-pane, .twgMenu_hover').removeClass('active show');
+				$('.twgMenu_hover[href="#editor_picks"], #editor_picks').addClass('active show');
+			});
+			$(document).on('mouseenter.bs.tab.data-api', '.twgMenu_hover', function () {
+				$('.twg_subMenu .tab-pane, .twgMenu_hover').removeClass('active show');
+				$(this).tab('show');
+			});
+			
+			/*Request an offer Start */
+			
+			$("body").on("click",".raopopup",function(){
+				var field =  $(this).attr("data-itemid");
+				$('#offerForm_withImage').find('div.mage-error').remove();
+				var inputFld = 'input' + field;
+				var arr = $('input[name="' + inputFld + '"]').attr('data');
+				arr = $.parseJSON(arr)
+				var gaCokkie = $("#gaCokkie").val();
+				$('#client_id').val(gaCokkie);
+				$('#position').val(arr['position']);
+				$('#pagetype').val(arr['pagetype']);
+				$('#product_id').val(arr['product_id']);
+				$('#frm_brand').text(arr['pbrand']);
+				$('#frm_collection').text(arr['pcollection']);
+				$('#frm_series').text(arr['pseries']);
+				$('#frm_modl').text(arr['model']);
+				var imgSource = $('#raoImg'+field).attr('src');
+				if(imgSource=="undefined" || imgSource==null || imgSource=="")
+				{
+					imgSource = $('#raoImg'+field).attr('srcset');
+				}
+				$("#ppFrmImg").attr("src",imgSource);
+				/* for cache - shift to block $('#name,#phone,#email,#city').val(''); */
+				if(arr['coupWatches']!=0) {
+					$('#isCouplesingle').val(arr['coupWatches']);
+					$('#coupWatches').show();
+					} else {
+					$('#isCouplesingle').val(0);
+					$('#coupWatches').hide();
+				}
+				$("#offerForm_withImage").modal();
+			});
+			/*Request an offer End */
+			
+			
+			
+		});
+		
+		/* vertical scroll main brand sub-menu */
+		if(document.getElementsByClassName("subManu_brands").length > 0) {
+			baron({
+				root: '.subManu_brands',
+				scroller: '.brand_scroll',
+				bar: '.brandBar',
+				scrollingCls: '_scrolling',
+				draggingCls: '_dragging',
+				direction: 'v'
+			});
+		}
+		/*  vertical scroll main  features sub-menu */
+		if(document.getElementsByClassName("subManu_features").length > 0) {
+			baron({
+				root: '.subManu_features',
+				scroller: '.features_scroll',
+				bar: '.featuresBar',
+				scrollingCls: '_scrolling',
+				draggingCls: '_dragging',
+				direction: 'v'
+			});
+		}
+		
+		/*  vertical scroll main  topcollecion sub-menu */
+		if(document.getElementsByClassName("subManu_topcollection").length > 0) {
+			baron({
+				root: '.subManu_topcollection',
+				scroller: '.topcollection_scroll',
+				bar: '.topcollectionBar',
+				scrollingCls: '_scrolling',
+				draggingCls: '_dragging',
+				direction: 'v'
+			});
+		}
+		
+		
+	};
+	return mainInitFun;
+});

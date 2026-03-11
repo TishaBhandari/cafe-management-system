@@ -1,0 +1,81 @@
+/* GTM code for client id */
+if(window.ga || window._ga){ 
+ga(function(){ var tvc_trackers = ga.getAll(); var tvc_i, tvc_len; for (tvc_i = 0, tvc_len = tvc_trackers.length; tvc_i < tvc_len; tvc_i += 1) { if (tvc_trackers[tvc_i].get('trackingId') === 'UA-3901638-4') { tvc_visitorID = tvc_trackers[tvc_i].get('clientId'); } } dataLayer.push({'event':'VID', 'demo_tvc_visitorID':tvc_visitorID });
+/*jQuery("#gaCokkie").val(tvc_visitorID); */			
+}); }
+/* GTM code for client id */
+
+function tag_navigation_click(pos,main_tab,sub_tab,sub_tab_val,page_type){
+	var tagevent ="navigation_menu click_all_Pages_1";
+	switch(page_type) {
+    case 'Home Page':
+        tagevent = "navigation_menu click_Home Page_1";
+        break;
+	case "Catalog Page":
+		tagevent = 'navigation_menu click_catalog_page_1';
+		break;
+	case "Product Page":
+		tagevent = 'navigation_menu click_product_page_1';
+		break;
+	case "Checkout Page":
+		tagevent = 'navigation_menu click_checkout_page_1';
+		break;
+	case "Cart Page":
+		tagevent = 'navigation_menu click_cart_page_1';
+		break;
+	case "Search Page":
+		tagevent = 'navigation_menu click_search_page_1';
+		break;
+	default:
+		tagevent = 'navigation_menu click_all_Pages_1';
+	}
+	dataLayer.push({
+		'event':tagevent,
+		'position':pos,
+		'main  tab':main_tab,
+		'sub tab':sub_tab,
+		'sub tab values':sub_tab_val
+	});
+}
+function tag_common_click(e,t,n,o){var i=t+" "+n;dataLayer.push({event:e,"brand name":t,"product  name":i,"product ID":o})}function tag_product_click(e){dataLayer.push({event:"productClick",ecommerce:{currencyCode:"INR",click:{actionField:{list:e.list},products:[{name:e.name,id:e.id,price:e.price,brand:e.brand,category:e.category,position:e.position,dimension1:e.dimension1}]}}})}
+function tag_pro_impression(e){dataLayer.push({event:"productImpression",ecommerce:{currencyCode:"INR",impressions:e}})}function tag_product_addtocart(e){dataLayer.push({event:"addToCart",ecommerce:{currencyCode:"INR",add:{products:[{name:e.name,id:e.id,price:e.price,brand:e.brand,category:e.brand,quantity:1,dimension1:e.dimension1,dimension2:e.dimension2,dimension3:e.discount,dimension4:e.qty}]}}})}
+function tag_banner_promotion_click(e){dataLayer.push({event:"promotionClick",ecommerce:{promoView:{promotions:[{id:e.id,name:e.name,creative:e.creative,position:e.position}]}}})}
+function tag_banner_impression(e){dataLayer.push({event:"promotionImpression",ecommerce:{promoView:{promotions:e}}})}function tag_recentproduct_push(){dataLayer.push({event:"productImpression",ecommerce:{currencyCode:"INR",impressions:RecentlyViewedData}})}
+function tag_product_removeCart(e){dataLayer.push({event:"removeFromCart",ecommerce:{currencyCode:"INR",remove:{products:[{name:e.name,id:e.id,price:e.price,brand:e.brand,category:e.category,quantity:e.quantity,dimension1:"Cart page",dimension2:e.stockstatus,dimension3:e.discount,dimension4:e.stockavailabity}]}}})}
+function brandslogo(e,t){dataLayer.push({event:"brands_image click_Home Page_2",position:e,"brand name":t})}
+function TWGallArticle(){dataLayer.push({event:"read_all articles click_Home Page_5","page type":"home"})}
+function blogTWG(e,t,n){dataLayer.push({event:"blog_click_Home Page_4",position:e,"blog type":t,"blog name":n})}
+function allLeadCreate(position,productname,productid){
+	dataLayer.push({
+		'event':'lead_created_catalog_page_2',
+		'position':position,
+		'page  type':'Catalog Page',
+		'product  name':productname,
+		'product ID':productid
+		});
+	}
+function footerSocil(position,social){
+dataLayer.push({'event':'footer_social click_all_pages_1','position':position,'page type': 'Footer Section','social network name':social});
+}
+function footerSubscribe(email){
+ var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    if(re.test(email)) { 
+	dataLayer.push({'event':'footer_subscribe click_all_pages_3','email id':btoa(email),'page type':'Inner page'});
+	 }
+}
+function footerBrand(position,brand){
+dataLayer.push({'event':'footer_brand click_all_pages_1','position':position,'page type': 'Inner page','brand name':brand});
+}
+function footerCompany(position,company){
+dataLayer.push({'event':'footer_company click_all_pages_2','position':position,'page type': 'Home Page','company_info':company});
+}
+	
+function bannersClickEvent(sitemode,pagetype,bannername){dataLayer.push({event:"bannersClicks","Site Mode":sitemode,"page type":pagetype,"Banner Name":bannername})}
+	
+/*
+function onCheckout(e){var t=[];jQuery(e).each(function(e,n){t.push({name:n.name,id:n.id,price:n.price,brand:n.brand,category:n.category,quantity:n.quantity,dimension1:"Checkout page",dimension2:n.stockstatus,dimension3:n.discount,dimension4:n.stockavailabity})}),dataLayer.push({event:"checkout",ecommerce:{currencyCode:"INR",checkout:{actionField:{step:1,option:"Checkout Main"},products:t}}})}
+function onCheckoutOption(e,t){dataLayer.push({event:"checkoutOption",ecommerce:{checkout_option:{actionField:{step:e,option:t}}}})}
+
+function onCheckoutOption_old(e,t){dataLayer.push({event:"checkout",ecommerce:{checkout_option:{actionField:{step:e,option:t},products:CartProducts}}})}
+
+jQuery(".sort-by .input-medium").change(function(){var e="Sort-By",t=jQuery(this).find("option:selected").text();tag_filter_click(e,t)}),jQuery(document).ready(function(){var e=0;jQuery("#tabs_2").click(function(){e+=1,1==e&&tag_recentproduct_push()}),jQuery(".pagination-mini ul li a").click(function(){var e;"next i-next"==jQuery(this).attr("class")?(e=jQuery(".pagination-mini ul li.current").html(),e=parseInt(e)+1):"previous i-previous"==jQuery(this).attr("class")?(e=jQuery(".pagination-mini ul li.current").html(),e=parseInt(e)-1):e=jQuery(this).html(),dataLayer.push({event:"next_page click_catalog_page_4","filter selected":"Brand","page number":e})})}); */
